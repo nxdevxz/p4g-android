@@ -43,9 +43,8 @@ public class ImportActivity extends Activity {
         root.setPadding(dp(32), dp(32), dp(32), dp(32));
         TextView title = new TextView(this);
         title.setText(t("Preparando P4G", "Preparing P4G"));
-        title.setTextColor(P4gTheme.YELLOW);
+        P4gTheme.headline(title);
         title.setTextSize(26);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
         root.addView(title);
         bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(1000);
@@ -57,6 +56,7 @@ public class ImportActivity extends Activity {
         status.setPadding(0, dp(16), 0, 0);
         root.addView(status);
         Button cancel = new Button(this);
+        P4gTheme.button(cancel, false);
         cancel.setText(t("Cancelar preparação", "Cancel preparation"));
         cancel.setOnClickListener(v -> onBackPressed());
         root.addView(cancel);

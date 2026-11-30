@@ -33,15 +33,16 @@ final class P4gDialog extends Dialog {
         card.setPadding(pad, pad, pad, pad);
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(P4gTheme.BACKGROUND);
-        shape.setCornerRadius(dp(context, 22));
-        shape.setStroke(dp(context, 1), 0x554C5566);
+        shape.setCornerRadius(dp(context, 4));
+        shape.setStroke(dp(context, 1), P4gTheme.YELLOW);
         card.setBackground(shape);
 
         if (spec.title != null && spec.title.length() != 0) {
             TextView title = text(context, spec.title, 21, P4gTheme.YELLOW);
-            title.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
-            title.setPadding(0, 0, 0, dp(context, 10));
-            card.addView(title);
+            P4gTheme.headline(title);
+            LinearLayout.LayoutParams titleLayout = new LinearLayout.LayoutParams(-1, -2);
+            titleLayout.bottomMargin = dp(context, 12);
+            card.addView(title, titleLayout);
         }
         if (spec.message != null && spec.message.length() != 0) {
             TextView message = text(context, spec.message, 15, P4gTheme.TEXT);

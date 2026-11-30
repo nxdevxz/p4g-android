@@ -410,7 +410,7 @@ public class Launcher extends Activity {
         card.setOrientation(LinearLayout.VERTICAL);
         android.graphics.drawable.GradientDrawable background = new android.graphics.drawable.GradientDrawable();
         background.setColor(P4gTheme.PANEL);
-        background.setCornerRadius(dp(14));
+        background.setCornerRadius(dp(3));
         card.setBackground(background);
         LinearLayout.LayoutParams spacing = new LinearLayout.LayoutParams(-1, -2);
         spacing.bottomMargin = dp(8);
@@ -419,7 +419,8 @@ public class Launcher extends Activity {
         P4gTheme.button(header, false);
         compactButton(header);
         header.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-        header.setTextSize(15);
+        header.setTextSize(18);
+        P4gTheme.menuHeader(header, key, open);
         card.addView(header, new LinearLayout.LayoutParams(-1, -2));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
@@ -440,6 +441,7 @@ public class Launcher extends Activity {
             boolean expanded = body.getVisibility() != View.VISIBLE;
             drawerStates.put(key, expanded);
             body.setVisibility(expanded ? View.VISIBLE : View.GONE);
+            P4gTheme.menuHeader(header, key, expanded);
             header.setText((expanded ? "−  " : "+  ") + title);
             header.setContentDescription(title + (expanded ? ", collapse" : ", expand"));
         });
@@ -481,11 +483,9 @@ public class Launcher extends Activity {
         root.setPadding(dp(18), dp(10), dp(18), dp(14));
 
         TextView title = new TextView(this);
-        title.setText("Persona 4 Golden");
-        title.setTextColor(P4gTheme.YELLOW);
-        title.setPadding(0, dp(4), 0, dp(2));
-        title.setTextSize(25);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        title.setText("PERSONA 4 GOLDEN");
+        P4gTheme.headline(title);
+        title.setTextSize(32);
         root.addView(title, new LinearLayout.LayoutParams(-1, -2));
         TextView version = new TextView(this);
         version.setText("BETA  ·  0.5.2");
@@ -545,8 +545,8 @@ public class Launcher extends Activity {
         }
 
         play = new Button(this);
-        play.setTextSize(18);
         P4gTheme.button(play, true);
+        play.setTextSize(22);
         play.setText(t("Jogar", "Play"));
         LinearLayout.LayoutParams playLayout = new LinearLayout.LayoutParams(-1, dp(54));
         playLayout.leftMargin = dp(18);
