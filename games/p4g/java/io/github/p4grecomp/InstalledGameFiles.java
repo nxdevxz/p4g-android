@@ -2,6 +2,7 @@ package io.github.p4grecomp;
 
 import java.io.*;
 import java.nio.file.*;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.util.*;
 
 /** One complete, replaceable installation. Saves, mods and settings stay outside this directory. */
@@ -115,6 +116,16 @@ final class InstalledGameFiles {
         return file;
     }
 
+    private static boolean matchesSize(File file, long size) throws IOException {
+        if (size < 0) return false;
+        try {
+            BasicFileAttributes attrs = Files.readAttributes(file.toPath(), BasicFileAttributes.class);
+            return attrs.isRegularFile() && attrs.size() == size;
+        } catch (NoSuchFileException | NotDirectoryException missing) {
+            return false;
+        }
+    }
+
     static boolean nso(File file) throws IOException {
         if (!file.isFile() || file.length() < 0x100) return false;
         try (DataInputStream in = new DataInputStream(new FileInputStream(file))) { return in.readInt() == 0x4e534f30; }
@@ -164,7 +175,7 @@ final class InstalledGameFiles {
                 long size;
                 try { size = Long.parseLong(f[1]); } catch (NumberFormatException e) { return false; }
                 File file = child(current, f[2]);
-                if (size < 0 || !file.isFile() || file.length() != size) return false;
+                if (!matchesSize(file, size)) return false;
                 if (f[2].startsWith("extract/romfs/")) ++romfs;
             }
             return romfs > 0 && paths.contains("exefs/main") && paths.contains("exefs/sdk") &&
@@ -248,7 +259,7 @@ final class InstalledGameFiles {
                 long size;
                 try { size = Long.parseLong(f[1]); } catch (NumberFormatException e) { throw new IOException("Invalid extraction size", e); }
                 File file = child(stage, f[3]);
-                if (size < 0 || !file.isFile() || file.length() != size) throw new IOException("Incomplete extracted file: " + f[3]);
+                if (!matchesSize(file, size)) throw new IOException("Incomplete extracted file: " + f[3]);
                 if (f[3].startsWith("extract/romfs/")) { files.put(f[3], size); ++romfs; }
             }
         }

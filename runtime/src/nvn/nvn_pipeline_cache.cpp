@@ -55,7 +55,10 @@ VkPipelineCache pipeline_cache() {
         plat::fseek64(f, 0, SEEK_END);
         int64_t n = plat::ftell64(f);
         plat::fseek64(f, 0, SEEK_SET);
-        if (n > 0) data.resize(size_t(n)), data.resize(std::fread(data.data(), 1, data.size(), f));
+        if (n > 0) {
+            data.resize(size_t(n));
+            if (std::fread(data.data(), 1, data.size(), f) != data.size()) data.clear();
+        }
         std::fclose(f);
     }
     VkPipelineCacheCreateInfo ci{VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO};
@@ -64,8 +67,9 @@ VkPipelineCache pipeline_cache() {
     if (p_vkCreatePipelineCache(vk_device(), &ci, nullptr, &g_cache) != VK_SUCCESS) {
         ci.initialDataSize = 0, ci.pInitialData = nullptr;  // a cache the driver refuses: start empty
         p_vkCreatePipelineCache(vk_device(), &ci, nullptr, &g_cache);
+    } else {
+        g_saved_size = data.size();
     }
-    g_saved_size = 0;
     log("nvn/vk: pipeline cache %s (%zu bytes loaded)", g_path.c_str(), data.size());
     return g_cache;
 }

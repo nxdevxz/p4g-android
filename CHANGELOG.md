@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Avoid redundant Vulkan cache writes on a warm launch and let the Android event thread sleep until an event arrives.
+- Add an optional light pipeline prewarm mode for previously encountered scenes. To compare it with Off, repeat the same route after restarting with each setting and compare frame times and pipeline waits.
+- Reduce copying during aligned game-data reads and retrieve file type and size together during installation checks.
+
 ## 0.5.2 Beta
 
 ### Launcher and controls

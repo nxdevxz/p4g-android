@@ -170,14 +170,16 @@ void ctr_read(Storage* raw, uint64_t raw_off, uint64_t ctr_off, const Aes128& ke
         size_t span = size_t((skip + want + 15) & ~uint64_t(15));
         uint64_t rstart = raw_off - skip;
         size_t avail = size_t(std::min<uint64_t>(span, raw->size - rstart));
-        buf.resize(span);
-        raw->read(rstart, buf.data(), avail);
-        if (avail < span) std::memset(buf.data() + avail, 0, span - avail);
+        const bool direct = skip == 0 && span == want && avail == span;
+        if (!direct) buf.resize(span);
+        uint8_t* block = direct ? out : buf.data();
+        raw->read(rstart, block, avail);
+        if (avail < span) std::memset(block + avail, 0, span - avail);
         uint8_t iv[16];
         std::memcpy(iv, upper, 8);
         wr_be64(iv + 8, (ctr_off - skip) >> 4);
-        aes_ctr(key, iv, buf.data(), span);
-        std::memcpy(out, buf.data() + skip, want);
+        aes_ctr(key, iv, block, span);
+        if (!direct) std::memcpy(out, block + skip, want);
         out += want, n -= want, raw_off += want, ctr_off += want;
         skip = ctr_off & 15;
     }

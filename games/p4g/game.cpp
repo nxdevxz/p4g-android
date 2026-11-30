@@ -21,7 +21,9 @@ void game::after_init() {
     auto default_setting = [](const char* name, const char* value) {
         if (!std::getenv(name)) setenv(name, value, 0);
     };
-    default_setting("NX_PIPE_PREWARM", "0");
+    const char* light = std::getenv("NX_P4G_LIGHT_PREWARM");
+    default_setting("NX_PIPE_PREWARM", light && light[0] == '1' ? "1" : "0");
+    if (light && light[0] == '1') default_setting("NX_PIPE_PREWARM_LOAD", "light");
     default_setting("NX_AFFINITY", "0");
     // The game asks for 16x anisotropic filtering on its ground and walls; on phone GPUs (Adreno 6xx, Mali-G5x/G7x)
     // every pixel of the 3D pass pays for it. 4x is hard to tell apart at 720p and saves fragment/texture time.

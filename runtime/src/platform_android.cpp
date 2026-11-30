@@ -938,7 +938,8 @@ extern "C" void android_main(android_app* app) {
     for (;;) {
         int events;
         android_poll_source* src;
-        while (ALooper_pollOnce(started ? 0 : 50, nullptr, &events, reinterpret_cast<void**>(&src)) >= 0) {
+        const int timeout = !started && g_window ? 0 : -1;
+        if (ALooper_pollOnce(timeout, nullptr, &events, reinterpret_cast<void**>(&src)) >= 0) {
             if (src) src->process(app, src);
             if (app->destroyRequested) _exit(0);
         }
@@ -960,6 +961,5 @@ extern "C" void android_main(android_app* app) {
             }
             start_thread(game_thread, nullptr, 256ull << 20);  // the guest main thread; deep host recursion
         }
-        if (started) sleep_ns(2'000'000);
     }
 }

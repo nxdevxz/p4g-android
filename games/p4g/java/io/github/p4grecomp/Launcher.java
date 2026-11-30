@@ -304,6 +304,9 @@ public class Launcher extends Activity {
         options.add(new Option("NX_FPS_CAP", "Limite de FPS", "FPS limit", new String[] {"30", "45", "60"},
                 new String[] {"30 FPS", "45 FPS", "60 FPS"},
                 new String[] {"30 FPS", "45 FPS", "60 FPS"}, 0));
+        options.add(new Option("NX_P4G_LIGHT_PREWARM", "Pré-compilação de pipelines (experimental)",
+                "Pipeline prewarming (experimental)", new String[] {"0", "1"},
+                new String[] {"Desativado", "Leve"}, new String[] {"Off", "Light"}, 0));
         options.add(new Option("NX_MAX_ANISO", "Filtragem anisotrópica", "Anisotropic filtering",
                 new String[] {"1", "2", "4", "8", "16"},
                 new String[] {"Desativada (mais desempenho)", "2x (rápido)", "4x (padrão)",
